@@ -1,0 +1,47 @@
+{
+  "name": "steam-sdk",
+  "version": "0.1.0",
+  "description": "Steam 数据统一访问 SDK：TypeScript / Go / Python 三语言绑定与统一数据层 (Steam data SDK with SteamLive integration)",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "test:live": "node scripts/live-smoke.mjs"
+  },
+  "keywords": [
+    "steam",
+    "sdk",
+    "steamlive",
+    "steam-api",
+    "price",
+    "achievements",
+    "wishlist",
+    "typescript"
+  ],
+  "homepage": "https://steamplus.cn/products/#steam-sdk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/steamplus-kit/steam-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/steamplus-kit/steam-sdk/issues"
+  },
+  "license": "MIT"
+}
