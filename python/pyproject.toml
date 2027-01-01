@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "steamplus-steam-sdk"
+version = "0.1.0"
+description = "Steam 数据统一访问 SDK：TypeScript / Go / Python 三语言绑定与统一数据层 (Python binding)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "steamplus-kit" }]
+dependencies = []
+keywords = ["steam", "sdk", "steamlive", "steam-api", "price"]
+urls = { Homepage = "https://github.com/steamplus-kit/steam-sdk", Repository = "https://github.com/steamplus-kit/steam-sdk" }
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["steam_sdk*"]

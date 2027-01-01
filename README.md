@@ -17,7 +17,20 @@ A unified, zero-runtime-dependency Steam data SDK with TypeScript (Node.js ESM),
 
 ## 安装 / Installation
 
+当前立即可用的公开安装方式（从 GitHub tag 或 Release tarball 安装）：
+
 ```bash
+# 方式一：直接从 GitHub tag 安装（推荐，已验证可用）
+npm install github:steamplus-kit/steam-sdk#v0.1.0
+
+# 方式二：从 GitHub Release 打包好的 tarball 安装
+npm install https://github.com/steamplus-kit/steam-sdk/releases/download/v0.1.0/steam-sdk-0.1.0.tgz
+```
+
+npm registry 在线安装命令（待 npm registry 发布后可使用——当前账号启用了 2FA，需维护者提供 OTP 或 Automation token 执行 `npm publish --access public` 后生效）：
+
+```bash
+# 待 npm registry 发布（steam-sdk@0.1.0）后可用：
 npm install steam-sdk
 ```
 
@@ -101,10 +114,49 @@ console.log(`是否史低：${history.isHistoricalLow}`);
 
 ## 多语言子目录
 
-本仓库同时提供 Go 与 Python 实现（同一接口契约）：
+本仓库同时提供 Go 与 Python 实现（与 TypeScript 保持同一接口契约、相同的价格主单位约定）：
 
-- **Go SDK**：[`./go/`](./go/README.md) — `go get github.com/steamplus-kit/steam-sdk/go@v0.1.0`
-- **Python SDK**：[`./python/`](./python/README.md) — `pip install ./python`（包名 `steamplus-steam-sdk`，导入名 `steam_sdk`）
+### Go SDK — [`./go/`](./go/README.md)
+
+```bash
+go get github.com/steamplus-kit/steam-sdk/go@v0.1.0
+```
+
+```go
+import steamsdk "github.com/steamplus-kit/steam-sdk/go"
+
+client := steamsdk.NewClient(steamsdk.WithCC("cn"))
+price, err := client.GetPrice(ctx, 550)
+if err == nil {
+    fmt.Printf("现价 %.2f 元（主单位 float64）\n", *price.Final)
+}
+history, err := client.GetPriceHistory(ctx, 550)
+if err == nil {
+    fmt.Printf("史低 %.2f，当前是否史低: %v\n", *history.LowestPrice, history.IsHistoricalLow)
+}
+```
+
+### Python SDK — [`./python/`](./python/README.md)
+
+```bash
+pip install ./python  # PyPI 项目名 steamplus-steam-sdk，导入包名 steam_sdk
+```
+
+```python
+import steam_sdk
+
+price = steam_sdk.get_price(550)
+print(f"现价 {price['final']} 元")  # 金额为主单位（元）
+
+# 也可使用客户端类与纯函数 tools 子包（迁移自 steam-python-tools，MIT 归属见 python/LICENSE.steam-python-tools）
+client = steam_sdk.SteamClient(api_key="...", steam_id="76561198000000000")
+owned = client.get_owned_games()
+
+from steam_sdk.tools import analyze_library, build_prompt
+report = analyze_library(owned["games"])
+prompt = build_prompt(report)
+```
+
 
 ## 测试 / Testing
 
